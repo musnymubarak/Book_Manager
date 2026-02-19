@@ -1,0 +1,205 @@
+<!-- Sticky Header -->
+<header class="sticky top-0 z-10 bg-white border-b border-gray-200 shadow-sm">
+  <div class="max-w-5xl mx-auto px-6 py-4 flex items-center gap-3">
+    <div class="w-9 h-9 rounded-lg bg-indigo-100 flex items-center justify-center">
+      <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+      </svg>
+    </div>
+    <div>
+      <h1 class="text-lg font-bold text-gray-900 leading-tight">Book Manager</h1>
+      <p class="text-xs text-gray-400">Manage your reading collection</p>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="min-h-screen bg-gray-50">
+  <div class="max-w-5xl mx-auto px-6 py-10 space-y-8">
+
+    <!-- Add / Edit Form Card -->
+    <section class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+      <!-- Card Header -->
+      <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full" [class]="isEditing ? 'bg-amber-400' : 'bg-indigo-500'"></span>
+          <h2 class="text-base font-semibold text-gray-800">
+            {{ isEditing ? 'Edit Book' : 'Add a New Book' }}
+          </h2>
+        </div>
+        <span *ngIf="isEditing"
+          class="text-xs font-medium bg-amber-50 text-amber-600 border border-amber-200 px-2 py-0.5 rounded-full">
+          Editing
+        </span>
+      </div>
+
+      <!-- Form Body -->
+      <div class="px-6 py-6">
+        <form (ngSubmit)="submitForm()" #bookForm="ngForm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+            <!-- Title -->
+            <div class="flex flex-col gap-1">
+              <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Title</label>
+              <input type="text" name="title" [(ngModel)]="formBook.title" required placeholder="e.g. Clean Code" class="w-full border border-gray-200 bg-gray-50 rounded-lg px-4 py-2.5 text-sm text-gray-800
+                       focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+                       transition-all duration-200 placeholder-gray-300" />
+            </div>
+
+            <!-- Author -->
+            <div class="flex flex-col gap-1">
+              <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Author</label>
+              <input type="text" name="author" [(ngModel)]="formBook.author" required
+                placeholder="e.g. Robert C. Martin" class="w-full border border-gray-200 bg-gray-50 rounded-lg px-4 py-2.5 text-sm text-gray-800
+                       focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+                       transition-all duration-200 placeholder-gray-300" />
+            </div>
+
+            <!-- ISBN -->
+            <div class="flex flex-col gap-1">
+              <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">ISBN</label>
+              <input type="text" name="isbn" [(ngModel)]="formBook.isbn" required placeholder="e.g. 978-0-13-110362-7"
+                class="w-full border border-gray-200 bg-gray-50 rounded-lg px-4 py-2.5 text-sm text-gray-800
+                       focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+                       transition-all duration-200 placeholder-gray-300" />
+            </div>
+
+            <!-- Publication Date -->
+            <div class="flex flex-col gap-1">
+              <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Publication Date</label>
+              <input type="date" name="publicationDate" [(ngModel)]="formBook.publicationDate" required class="w-full border border-gray-200 bg-gray-50 rounded-lg px-4 py-2.5 text-sm text-gray-800
+                       focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+                       transition-all duration-200" />
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex flex-wrap items-center gap-3 mt-6">
+            <button type="submit"
+              class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white
+                     text-sm font-semibold px-6 py-2.5 rounded-lg shadow-sm
+                     transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-1">
+              <svg *ngIf="!isEditing" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <svg *ngIf="isEditing" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              {{ isEditing ? 'Save Changes' : 'Add Book' }}
+            </button>
+
+            <button *ngIf="isEditing" type="button" (click)="resetForm()" class="inline-flex items-center gap-1.5 bg-white hover:bg-gray-100 text-gray-600 border border-gray-200
+                     text-sm font-medium px-5 py-2.5 rounded-lg transition-all duration-200
+                     focus:outline-none focus:ring-2 focus:ring-gray-300">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Books List Section -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base font-semibold text-gray-700">
+          Your Books
+          <span class="ml-2 text-xs font-medium bg-indigo-100 text-indigo-600 px-2 py-0.5 rounded-full">
+            {{ books.length }}
+          </span>
+        </h2>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="books.length === 0"
+        class="bg-white rounded-2xl border border-dashed border-gray-200 py-16 flex flex-col items-center gap-3 text-center">
+        <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
+          <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <p class="text-sm font-medium text-gray-500">No books yet</p>
+        <p class="text-xs text-gray-400">Add your first book using the form above.</p>
+      </div>
+
+      <!-- Book Cards -->
+      <div class="space-y-3">
+        <div *ngFor="let book of books"
+          class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md
+                 transition-all duration-200 px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <!-- Book Info -->
+          <div class="flex items-start gap-4 min-w-0">
+            <!-- Decorative initial avatar -->
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center
+                        font-bold text-base shrink-0 uppercase">
+              {{ book.title?.charAt(0) }}
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-semibold text-gray-900 text-base truncate">{{ book.title }}</h3>
+              <p class="text-sm text-gray-500 mt-0.5">{{ book.author }}</p>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5">
+                <span class="inline-flex items-center gap-1 text-xs text-gray-400">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z" />
+                  </svg>
+                  {{ book.isbn }}
+                </span>
+                <span class="inline-flex items-center gap-1 text-xs text-gray-400">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  {{ book.publicationDate | date: 'mediumDate' }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex sm:flex-col gap-2 shrink-0">
+            <button (click)="editBook(book)" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5
+                     bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200
+                     text-xs font-semibold px-4 py-2 rounded-lg transition-all duration-200
+                     focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              Edit
+            </button>
+
+            <button (click)="deleteBook(book.id)" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5
+                     bg-red-50 hover:bg-red-100 text-red-600 border border-red-200
+                     text-xs font-semibold px-4 py-2 rounded-lg transition-all duration-200
+                     focus:outline-none focus:ring-2 focus:ring-red-400">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Confirmation Dialog (modal overlay) -->
+<app-confirm-dialog [visible]="confirmVisible" [type]="confirmType" [title]="confirmTitle" [message]="confirmMessage"
+  [confirmLabel]="confirmLabel" (confirmed)="onConfirmed()" (cancelled)="onCancelled()"></app-confirm-dialog>
+
+<!-- Inline Toast Notification -->
+<div *ngIf="toastVisible" class="fixed top-5 right-5 z-50 flex items-center gap-3
+         bg-emerald-600 text-white text-sm font-medium
+         px-5 py-3.5 rounded-xl shadow-lg min-w-[240px] max-w-xs" style="animation: slideIn 0.3s ease-out forwards">
+  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+  </svg>
+  <span>{{ toastMessage }}</span>
+</div>
